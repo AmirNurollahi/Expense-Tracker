@@ -50,7 +50,7 @@ This project was developed to practice and improve frontend development skills, 
 
 ## Preview
 
-![Expense Tracker Overview](screenshots/ExpenseTracker_Overview.png)
+![Expense Tracker Overview](screenshot/ExpenseTracker_Overview.png)
 
 ---
 
