@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple expense tracker to record your income and expenses.">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- "defer" runs the script after the HTML has been parsed -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- ========== Application Header ========== -->
+  <header class="app-header">
+    <div class="container app-header__inner">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="14" rx="2"></rect>
+            <path d="M16 13h2"></path>
+            <path d="M2 10h20"></path>
+            <path d="M6 6V4h12v2"></path>
+          </svg>
+        </span>
+        <h1 class="brand__title">Expense Tracker</h1>
+      </div>
+
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">
+        <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        <span class="theme-toggle__text">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container main">
+    <!-- ========== Summary Cards ========== -->
+    <section class="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="visually-hidden">Account summary</h2>
+
+      <article class="card card--balance">
+        <p class="card__label">Total Balance</p>
+        <p class="card__value" id="balance-total" aria-live="polite">$0.00</p>
+      </article>
+
+      <article class="card card--income">
+        <p class="card__label">
+          <span class="card__icon" aria-hidden="true">↑</span>
+          Total Income
+        </p>
+        <p class="card__value" id="income-total">$0.00</p>
+      </article>
+
+      <article class="card card--expense">
+        <p class="card__label">
+          <span class="card__icon" aria-hidden="true">↓</span>
+          Total Expenses
+        </p>
+        <p class="card__value" id="expense-total">$0.00</p>
+      </article>
+    </section>
+
+    <div class="layout">
+      <!-- ========== Transaction Form ========== -->
+      <section class="panel panel--form" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="panel__title">Add Transaction</h2>
+
+        <!-- "novalidate" turns off browser pop-ups so our own JS messages are shown -->
+        <form id="transaction-form" class="form" novalidate>
+          <div class="form__group" data-field="title">
+            <label for="title" class="form__label">Title</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              class="form__input"
+              placeholder="e.g. Salary, Groceries"
+              maxlength="60"
+              autocomplete="off"
+              aria-describedby="title-error"
+            >
+            <p class="form__error" id="title-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form__group" data-field="amount">
+            <label for="amount" class="form__label">Amount ($)</label>
+            <input
+              type="text"
+              id="amount"
+              name="amount"
+              class="form__input"
+              placeholder="0.00"
+              inputmode="decimal"
+              autocomplete="off"
+              aria-describedby="amount-error"
+            >
+            <p class="form__error" id="amount-error" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="form__group" data-field="type" aria-describedby="type-error">
+            <legend class="form__label">Type</legend>
+            <div class="type-options">
+              <input type="radio" id="type-income" name="type" value="income" class="type-options__input">
+              <label for="type-income" class="type-options__label type-options__label--income">
+                <span aria-hidden="true">↑</span> Income
+              </label>
+
+              <input type="radio" id="type-expense" name="type" value="expense" class="type-options__input">
+              <label for="type-expense" class="type-options__label type-options__label--expense">
+                <span aria-hidden="true">↓</span> Expense
+              </label>
+            </div>
+            <p class="form__error" id="type-error" aria-live="polite"></p>
+          </fieldset>
+
+          <button type="submit" class="btn btn--primary">Add Transaction</button>
+        </form>
+      </section>
+
+      <!-- ========== Transaction History ========== -->
+      <section class="panel panel--history" aria-labelledby="history-heading">
+        <div class="panel__header">
+          <h2 id="history-heading" class="panel__title">History</h2>
+          <span class="badge" id="transaction-count">0 items</span>
+        </div>
+
+        <p class="empty-state" id="empty-state">
+          No transactions yet. Add your first one using the form.
+        </p>
+
+        <ul class="transaction-list" id="transaction-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p class="container">Your data is saved in this browser only.</p>
+  </footer>
+</body>
+</html>
